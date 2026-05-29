@@ -49,25 +49,25 @@ product_list = [
 ]
 
 while True:
-
-    print("""===== HỆ THỐNG QUẢN LÝ SẢN PHẨM YODY =====
-    1. Hiển thị danh sách sản phẩm
-    2. Thêm sản phẩm mới
-    3. Cập nhật thông tin sản phẩm
-    4. Xóa sản phẩm theo mã
-    5. Thoát chương trình
-    """)
+    print("""
+===== HỆ THỐNG QUẢN LÝ SẢN PHẨM YODY =====
+1. Hiển thị danh sách sản phẩm
+2. Thêm sản phẩm mới
+3. Cập nhật thông tin sản phẩm
+4. Xóa sản phẩm theo mã
+5. Thoát chương trình
+""")
     choice = input("Nhập lựa chọn của bạn: ").strip()
-
     match choice:
         case "1":
             if len(product_list) == 0:
-                print("Danh sách sản phẩm hiện đang trống.")
+                print("Danh sách sản phẩm đang trống")
             else:
                 print("Danh sách sản phẩm hiện tại:")
                 for index, product in enumerate(product_list, start=1):
                     print(
-                        f"{index}. Mã SP: {product['product_id']} | "
+                        f"{index}. "
+                        f"Mã SP: {product['product_id']} | "
                         f"Tên: {product['product_name']} | "
                         f"Giá: {product['price']} | "
                         f"Số lượng: {product['quantity']}"
@@ -81,21 +81,16 @@ while True:
                 if product["product_id"] == product_id:
                     is_duplicate = True
             if is_duplicate:
-                print("Mã sản phẩm bị trùng")
+                print("Mã sản phẩm đã tồn tại")
             else:
                 price = input("Nhập giá sản phẩm: ")
                 quantity = input("Nhập số lượng sản phẩm: ")
                 if price.isdigit() and quantity.isdigit() and int(price) > 0 and int(quantity) > 0:
-                    new_product = {
-                        "product_id": product_id,
-                        "product_name": product_name,
-                        "price": int(price),
-                        "quantity": int(quantity)
-                    }
+                    new_product = {"product_id": product_id, "product_name": product_name,"price": int(price),"quantity": int(quantity)}
                     product_list.append(new_product)
                     print("Thêm sản phẩm thành công")
                 else:
-                    print("Giá/Số lượng không hợp lệ")
+                    print("Giá hoặc số lượng không hợp lệ")
 
         case "3":
             update_id = input("Nhập mã sản phẩm cần cập nhật: ").strip().upper()
@@ -103,34 +98,40 @@ while True:
             for product in product_list:
                 if product["product_id"] == update_id:
                     found = True
-                    new_name = input("Nhập tên mới: ")
+                    new_name = input("Nhập tên mới: ").strip()
                     new_price = input("Nhập giá mới: ")
                     new_quantity = input("Nhập số lượng mới: ")
 
-                    if new_price.isdigit() and new_quantity.isdigit() and int(new_price) > 0 and int(new_quantity) > 0:
+                    if (
+                        new_price.isdigit()
+                        and new_quantity.isdigit()
+                        and int(new_price) > 0
+                        and int(new_quantity) > 0
+                    ):
                         product["product_name"] = new_name
                         product["price"] = int(new_price)
                         product["quantity"] = int(new_quantity)
                         print("Cập nhật sản phẩm thành công")
                     else:
-                        print("Giá/Số lượng không hợp lệ")
+                        print("Giá hoặc số lượng không hợp lệ")
             if not found:
-                print("Không tìm thấy mã sản phẩm cần cập nhật!")
+                print("Không tìm thấy sản phẩm")
+
         case "4":
             delete_id = input("Nhập mã sản phẩm cần xóa: ").strip().upper()
             found = False
             for product in product_list:
                 if product["product_id"] == delete_id:
-                    product_list.remove(product)
                     found = True
+                    product_list.remove(product)
                     print("Xóa sản phẩm thành công")
                     break
             if not found:
-                print("Không tìm thấy mã sản phẩm cần xoá!")
-        case "5":
-            print("Thoát chương trình.")
-            break
-        case _:
-            print("Lựa chọn không hợp lệ, vui lòng nhập lại!")
+                print("Không tìm thấy sản phẩm")
 
-            
+        case "5":
+            print("Thoát chương trình")
+            break
+
+        case _:
+            print("Lựa chọn không hợp lệ")
